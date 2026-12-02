@@ -61,7 +61,7 @@ def file_lifetimes(grouped_entries: dict[int, list[Entry]]) -> pd.DataFrame:
     in seconds.
     """
     return pd.DataFrame(
-        data=((ino, entries[0].path, _lifetime(entries)) for ino, entries in grouped_entries.items()),
+        data=((ino, entries[0].path, _lifetime(entries) / 1000) for ino, entries in grouped_entries.items()),
         columns=["inode", "first_observed_path", "lifetime"],
     )
 
